@@ -39,7 +39,7 @@
         scroll-behavior: auto;
     }
 
-    a, button, .hamburger-icon span {
+    a, button, .hamburger-icon span, .nav-links a::after {
         transition: none;
     }
 }

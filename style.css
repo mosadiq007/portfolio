@@ -102,7 +102,31 @@ nav a {
 
 nav li a:hover {
     color: var(--accent);
-    text-decoration: underline;
+}
+
+/* Underline slides in from the left and out to the right */
+.nav-links a {
+    position: relative;
+    padding: 0.25rem 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
 .logo {
