@@ -1,4 +1,4 @@
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 900px) {
     #desktop-nav {
         display: none;
     }
@@ -9,7 +9,15 @@
 
     .language-switch {
         margin-left: auto;
-        margin-right: 1rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .theme-toggle {
+        margin-left: 0.25rem;
+        margin-right: 0;
     }
 
     section {

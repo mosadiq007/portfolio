@@ -6,7 +6,19 @@
     --line: #d5ddd9;
     --accent: #0b6b50;
     --page: #ffffff;
+    --on-accent: #ffffff;
     --gutter: clamp(1.25rem, 6vw, 6rem);
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --ink: #e8efec;
+    --muted: #a7b5af;
+    --line: #2c3a35;
+    --accent: #5fcfa6;
+    --page: #111a17;
+    --on-accent: #0c1512;
+    color-scheme: dark;
 }
 
 * {
@@ -160,11 +172,51 @@ nav li a.active {
 
 .language-switch a[aria-current] {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
 }
 
 .language-switch a:focus-visible {
     outline-offset: -3px;
+}
+
+/* DARK MODE BUTTON (shows a moon in light mode, a sun in dark mode) */
+
+.theme-toggle {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 44px;
+    margin-left: 0.5rem;
+    margin-right: -10px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun {
+    display: block;
 }
 
 /* HAMBURGER MENU (shown on small screens, see mediaqueries.css) */
@@ -303,12 +355,13 @@ h1 {
 .button-solid,
 .button:hover {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
 }
 
 .button-solid:hover {
     background: var(--ink);
     border-color: var(--ink);
+    color: var(--page);
 }
 
 /* ABOUT */

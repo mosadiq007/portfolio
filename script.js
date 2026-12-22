@@ -65,3 +65,26 @@ function updateActiveLink() {
 window.addEventListener("scroll", updateActiveLink, { passive: true });
 window.addEventListener("resize", updateActiveLink);
 updateActiveLink();
+
+// Dark mode: the script in <head> sets the starting theme
+const themeButtons = document.querySelectorAll(".theme-toggle");
+
+function showThemeState() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeButtons.forEach((button) => button.setAttribute("aria-pressed", dark));
+}
+
+themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem("theme", theme);
+        } catch {
+            // Storage is blocked: the choice lasts until the page is closed
+        }
+        showThemeState();
+    });
+});
+
+showThemeState();
