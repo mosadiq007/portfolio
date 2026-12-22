@@ -1,0 +1,316 @@
+/* GENERAL */
+
+:root {
+    --ink: #17231f;
+    --muted: #53615c;
+    --line: #d5ddd9;
+    --accent: #0b6b50;
+    --page: #ffffff;
+    --gutter: clamp(1.25rem, 6vw, 6rem);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--page);
+}
+
+p {
+    color: var(--muted);
+    max-width: 60ch;
+}
+
+ul {
+    list-style: none;
+}
+
+/* TRANSITION */
+
+a, button, .hamburger-icon span {
+    transition: all 200ms ease;
+}
+
+/* LINKS */
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.25em;
+}
+
+a:hover {
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 3;
+    padding: 0.5rem 1rem;
+    background: var(--page);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+    padding: 0 var(--gutter);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+nav li a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.logo {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* HAMBURGER MENU (shown on small screens, see mediaqueries.css) */
+
+#hamburger-nav {
+    display: none;
+}
+
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 46px;
+    height: 44px;
+    padding: 12px 8px;
+    margin-right: -8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.hamburger-icon span {
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+}
+
+.hamburger-icon.open span:first-child {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-icon.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-icon.open span:last-child {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.menu-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.5rem var(--gutter) 1rem;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+}
+
+.menu-links.open {
+    display: block;
+}
+
+.menu-links a {
+    display: block;
+    padding: 0.75rem 0;
+}
+
+/* SECTIONS */
+
+section {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 2rem;
+    padding: 5rem var(--gutter);
+    border-bottom: 1px solid var(--line);
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* PROFILE */
+
+#profile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 75vh;
+}
+
+h1 {
+    max-width: 10ch;
+    font-size: clamp(2.75rem, 9vw, 7rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.intro {
+    font-size: 1.25rem;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.button {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.button-solid,
+.button:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.button-solid:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+/* ABOUT */
+
+#about p {
+    font-size: 1.25rem;
+}
+
+/* BACKGROUND */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    margin: 0.75rem 0 3rem;
+    color: var(--muted);
+}
+
+.timeline li {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.timeline li:last-child {
+    border-bottom: 0;
+}
+
+.dates {
+    color: var(--muted);
+}
+
+.subheading {
+    margin-top: 2rem;
+}
+
+/* PROJECTS */
+
+.project {
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.project:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.project p {
+    margin: 0.5rem 0 0.75rem;
+}
+
+/* CONTACT */
+
+.contact-links li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    justify-items: start;
+    padding: 0.5rem 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-links span {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem var(--gutter);
+}
