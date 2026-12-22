@@ -19,8 +19,8 @@
             document.documentElement.dataset.theme = theme;
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="stylesheet" href="mediaqueries.css?v=12">
+    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="mediaqueries.css?v=15">
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -173,6 +173,16 @@
                     <h3>Scream detection</h3>
                     <p>A Python program that records from the microphone and decides whether someone is screaming. It extracts audio features with librosa and classifies them with a random forest from scikit-learn. University project, 2024.</p>
                     <a href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">View the code</a>
+                    <div class="demo" hidden data-state="idle"
+                        data-again="Record again" data-idle="Ready" data-waiting="Please allow the microphone …" data-recording="Recording …" data-thinking="Model is working …" data-scream="Scream detected" data-calm="No scream detected" data-chance="probability of a scream:" data-silent="No sound arrived. Please check your microphone." data-denied="No access to the microphone. You can allow it in your browser settings." data-failed="The demo could not be started.">
+                        <h4>Try it live</h4>
+                        <canvas aria-hidden="true"></canvas>
+                        <div class="demo-controls">
+                            <button class="button" type="button">Record 5 seconds</button>
+                            <p class="demo-status" role="status">Ready</p>
+                        </div>
+                        <p class="demo-note">This runs my trained model directly in your browser. It can make mistakes. Your recording is neither stored nor sent anywhere.</p>
+                    </div>
                 </article>
                 <article class="project">
                     <h3>This portfolio</h3>
@@ -198,6 +208,8 @@
         <a href="#top">Back to top</a>
     </footer>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=15"></script>
+    <script src="projects/scream-detection/web/scream-model.js?v=15"></script>
+    <script src="demo.js?v=15"></script>
 </body>
 </html>

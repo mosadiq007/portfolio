@@ -7,6 +7,7 @@
     --accent: #0b6b50;
     --page: #ffffff;
     --on-accent: #ffffff;
+    --alert: #b3261e;
     --gutter: clamp(1.25rem, 6vw, 6rem);
     --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
@@ -19,6 +20,7 @@
     --accent: #5fcfa6;
     --page: #000000;
     --on-accent: #000000;
+    --alert: #ff8a7a;
     color-scheme: dark;
 }
 
@@ -331,26 +333,10 @@ h4 {
 /* PROFILE */
 
 #profile {
-    position: relative;
     grid-template-columns: 1fr minmax(220px, 340px);
     gap: 3rem;
     align-items: center;
     min-height: 75vh;
-}
-
-/* Moving sound wave behind the intro (drawn by script.js) */
-.sound-wave {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.profile-text,
-.portrait {
-    position: relative;
-    z-index: 1;
 }
 
 .profile-text {
@@ -540,6 +526,70 @@ h1 {
 .project a:hover::after,
 .project a:focus-visible::after {
     transform: translateX(6px);
+}
+
+/* MICROPHONE DEMO (see demo.js) */
+
+.demo {
+    max-width: 60ch;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.demo[hidden] {
+    display: none;
+}
+
+.demo canvas {
+    display: block;
+    width: 100%;
+    height: 110px;
+    margin: 0.75rem 0;
+    color: var(--accent);
+}
+
+.demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.demo .button {
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.demo .button:hover,
+.demo .button:focus-visible {
+    color: var(--on-accent);
+}
+
+.demo .button:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.demo .demo-status {
+    flex: 1 1 12rem;
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.demo[data-state="scream"] canvas,
+.demo[data-state="scream"] .demo-status {
+    color: var(--alert);
+}
+
+.demo .demo-note {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
 }
 
 /* CONTACT */
