@@ -47,18 +47,13 @@
         scroll-behavior: auto;
     }
 
-    a, button, .button, .hamburger-icon span, .nav-links a::after, .project a::after, .theme-toggle svg {
-        transition: none;
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 
-    .button:hover, .button:focus-visible, .button:active,
-    .project a:hover::after, .project a:focus-visible::after,
-    .theme-toggle:hover svg, .theme-toggle:active svg {
-        transform: none;
-    }
-
-    .profile-text > *, .portrait, .contact-links a:hover, .contact-links a:focus-visible {
-        animation: none;
+    .button:active, .portrait, .project a::after, .theme-toggle svg {
+        transform: none !important;
     }
 }
 

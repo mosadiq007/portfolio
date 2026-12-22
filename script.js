@@ -23,13 +23,67 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Fade in content below the screen as it scrolls into view
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Split the name into letters so they can slide in one after another
+const nameHeading = document.querySelector("h1");
+
+if (!reduceMotion) {
+    const name = nameHeading.textContent;
+    let position = 0;
+    nameHeading.setAttribute("aria-label", name);
+    nameHeading.textContent = "";
+    name.split(" ").forEach((text, index) => {
+        const word = document.createElement("span");
+        word.className = "word";
+        word.setAttribute("aria-hidden", "true");
+        [...text].forEach((character) => {
+            const letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = character;
+            letter.style.setProperty("--i", position++);
+            word.append(letter);
+        });
+        if (index > 0) nameHeading.append(" ");
+        nameHeading.append(word);
+    });
+}
+
+// Buttons fill with colour from the point where the pointer enters or leaves
+document.querySelectorAll(".button").forEach((button) => {
+    const setPoint = (event) => {
+        const box = button.getBoundingClientRect();
+        button.style.setProperty("--x", `${event.clientX - box.left}px`);
+        button.style.setProperty("--y", `${event.clientY - box.top}px`);
+    };
+    button.addEventListener("pointerenter", setPoint);
+    button.addEventListener("pointerleave", setPoint);
+});
+
+// Turn the photo gently towards the mouse
+const profile = document.querySelector("#profile");
+const portrait = document.querySelector(".portrait");
+
+if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    profile.addEventListener("pointermove", (event) => {
+        const box = portrait.getBoundingClientRect();
+        const x = (event.clientX - box.left - box.width / 2) / window.innerWidth;
+        const y = (event.clientY - box.top - box.height / 2) / window.innerHeight;
+        portrait.style.setProperty("--tilt-x", `${(-y * 8).toFixed(2)}deg`);
+        portrait.style.setProperty("--tilt-y", `${(x * 8).toFixed(2)}deg`);
+    });
+    profile.addEventListener("pointerleave", () => {
+        portrait.style.setProperty("--tilt-x", "0deg");
+        portrait.style.setProperty("--tilt-y", "0deg");
+    });
+}
+
+// Bring in content below the screen as it scrolls into view, one item after another
 
 if (!reduceMotion && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+            entry.target.style.transitionDelay = `${Math.min(index * 110, 550)}ms`;
             entry.target.classList.add("visible");
             revealObserver.unobserve(entry.target);
         });
@@ -74,16 +128,43 @@ function showThemeState() {
     themeButtons.forEach((button) => button.setAttribute("aria-pressed", dark));
 }
 
+function switchTheme(theme, button) {
+    const root = document.documentElement;
+    const apply = () => {
+        root.dataset.theme = theme;
+        showThemeState();
+    };
+
+    if (reduceMotion || !document.startViewTransition) {
+        apply();
+        return;
+    }
+
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+        root.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 900, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+    }).catch(() => {});
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
+}
+
 themeButtons.forEach((button) => {
     button.addEventListener("click", () => {
         const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = theme;
+        switchTheme(theme, button);
         try {
             localStorage.setItem("theme", theme);
         } catch {
             // Storage is blocked: the choice lasts until the page is closed
         }
-        showThemeState();
     });
 });
 

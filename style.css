@@ -8,6 +8,7 @@
     --page: #ffffff;
     --on-accent: #ffffff;
     --gutter: clamp(1.25rem, 6vw, 6rem);
+    --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
 }
 
@@ -133,7 +134,7 @@ nav li a.active {
     background:
         linear-gradient(var(--accent), var(--accent)) left / 0% 100% no-repeat,
         linear-gradient(var(--accent), var(--accent)) right / 0% 100% no-repeat;
-    transition: background-size 600ms ease-in-out;
+    transition: background-size 800ms var(--smooth);
 }
 
 .nav-links a:hover::after,
@@ -211,15 +212,15 @@ nav li a.active {
 }
 
 .theme-toggle svg {
-    transition: transform 400ms ease;
+    transition: transform 900ms var(--smooth);
 }
 
 .theme-toggle:hover svg {
-    transform: rotate(45deg);
+    transform: rotate(90deg);
 }
 
 .theme-toggle:active svg {
-    transform: rotate(45deg) scale(0.8);
+    transform: rotate(90deg) scale(0.8);
 }
 
 .theme-toggle .sun,
@@ -363,32 +364,49 @@ h1 {
     gap: 1rem;
 }
 
-/* On hover a colour sweeps in from the left and the button lifts */
+/* On hover a circle of colour grows from where the pointer enters (--x, --y from script.js) */
 .button {
     --fill: var(--accent);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 0.75rem 1.5rem;
     border: 1px solid var(--accent);
     border-radius: 4px;
     font-weight: 500;
     text-decoration: none;
-    background: linear-gradient(var(--fill), var(--fill)) left / 0% 100% no-repeat border-box;
-    transition: background-size 400ms ease, color 250ms ease, border-color 400ms ease,
-        transform 250ms ease, box-shadow 250ms ease;
+    transition: color 500ms var(--smooth), border-color 700ms var(--smooth), transform 700ms var(--smooth);
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    width: 250%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 900ms var(--smooth);
 }
 
 .button-solid {
     --fill: var(--ink);
-    background-color: var(--accent);
+    background: var(--accent);
     color: var(--on-accent);
 }
 
 .button:hover,
 .button:focus-visible {
-    background-size: 100% 100%;
     border-color: var(--fill);
     color: var(--on-accent);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgb(0 0 0 / 0.2);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .button-solid:hover,
@@ -397,9 +415,7 @@ h1 {
 }
 
 .button:active {
-    transform: translateY(0) scale(0.97);
-    box-shadow: none;
-    transition-duration: 100ms;
+    transform: scale(0.96);
 }
 
 /* ABOUT */
@@ -459,7 +475,7 @@ h1 {
     content: "\2192" / "";
     display: inline-block;
     margin-left: 0.4em;
-    transition: transform 250ms ease;
+    transition: transform 700ms var(--smooth);
 }
 
 .project a:hover::after,
@@ -477,7 +493,7 @@ h1 {
 
 .contact-links a:hover,
 .contact-links a:focus-visible {
-    animation: redraw 500ms ease;
+    animation: redraw 900ms var(--smooth);
 }
 
 @keyframes redraw {
@@ -513,41 +529,75 @@ footer {
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(32px);
+    }
+}
+
+@keyframes letter-in {
+    from {
+        transform: translateY(115%);
     }
 }
 
 @keyframes portrait-in {
     from {
         opacity: 0;
-        transform: scale(0.96);
+        transform: translateY(40px) scale(0.94);
     }
 }
 
-.profile-text > * {
-    animation: rise 700ms ease-out backwards;
+/* script.js splits the name into letters that slide up from behind an edge */
+h1 .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.1em 0.06em 0.25em 0;
+    margin: -0.1em -0.06em -0.25em 0;
 }
 
-.profile-text > :nth-child(2) {
-    animation-delay: 150ms;
+h1 .letter {
+    display: inline-block;
+    animation: letter-in 1100ms var(--smooth) backwards;
+    animation-delay: calc(var(--i) * 45ms);
 }
 
-.profile-text > :nth-child(3) {
-    animation-delay: 300ms;
+.profile-text > .intro {
+    animation: rise 1200ms var(--smooth) 500ms backwards;
 }
 
+.profile-text > .buttons {
+    animation: rise 1200ms var(--smooth) 650ms backwards;
+}
+
+/* The photo turns gently towards the pointer (--tilt-x, --tilt-y from script.js) */
 .portrait {
-    animation: portrait-in 900ms ease-out 200ms backwards;
+    transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 900ms var(--smooth);
+    animation: portrait-in 1500ms var(--smooth) 250ms backwards;
 }
 
 /* script.js adds .reveal, then .visible once the element scrolls into view */
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 600ms ease-out, transform 600ms ease-out;
+    transform: translateY(48px);
+    transition: opacity 1100ms var(--smooth), transform 1100ms var(--smooth);
 }
 
 .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+/* Switching theme: the new colours spread out in a circle from the button */
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Switching language: the pages fade into each other */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
 }
