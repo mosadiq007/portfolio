@@ -42,4 +42,15 @@
     a, button, .hamburger-icon span, .nav-links a::after {
         transition: none;
     }
+
+    .profile-text > *, .portrait {
+        animation: none;
+    }
+}
+
+@media print {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }

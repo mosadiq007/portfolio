@@ -22,3 +22,46 @@ document.addEventListener("keydown", (event) => {
         menuButton.focus();
     }
 });
+
+// Fade in content below the screen as it scrolls into view
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        });
+    }, { rootMargin: "0px 0px -8% 0px" });
+
+    const items = "section:not(#profile) h2, .section-body > :not(.timeline), .timeline li";
+    document.querySelectorAll(items).forEach((item) => {
+        if (item.getBoundingClientRect().top < window.innerHeight) return;
+        item.classList.add("reveal");
+        revealObserver.observe(item);
+    });
+}
+
+// Highlight the current section in the menu
+const sections = [...document.querySelectorAll("main section")];
+const sectionLinks = document.querySelectorAll(".nav-links a, .menu-links a");
+
+function updateActiveLink() {
+    const line = window.innerHeight * 0.4;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+        ? sections[sections.length - 1]
+        : sections.filter((section) => section.getBoundingClientRect().top <= line).pop();
+
+    sectionLinks.forEach((link) => {
+        const active = Boolean(current) && link.getAttribute("href") === `#${current.id}`;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+    });
+}
+
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+window.addEventListener("resize", updateActiveLink);
+updateActiveLink();

@@ -100,7 +100,8 @@ nav a {
     text-decoration: none;
 }
 
-nav li a:hover {
+nav li a:hover,
+nav li a.active {
     color: var(--accent);
 }
 
@@ -124,7 +125,8 @@ nav li a:hover {
 }
 
 .nav-links a:hover::after,
-.nav-links a:focus-visible::after {
+.nav-links a:focus-visible::after,
+.nav-links a.active::after {
     background-size: 51% 100%;
 }
 
@@ -383,4 +385,48 @@ footer {
     justify-content: space-between;
     gap: 1rem;
     padding: 2rem var(--gutter);
+}
+
+/* ANIMATIONS */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@keyframes portrait-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+.profile-text > * {
+    animation: rise 700ms ease-out backwards;
+}
+
+.profile-text > :nth-child(2) {
+    animation-delay: 150ms;
+}
+
+.profile-text > :nth-child(3) {
+    animation-delay: 300ms;
+}
+
+.portrait {
+    animation: portrait-in 900ms ease-out 200ms backwards;
+}
+
+/* script.js adds .reveal, then .visible once the element scrolls into view */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
 }
