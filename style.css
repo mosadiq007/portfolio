@@ -104,7 +104,7 @@ nav li a:hover {
     color: var(--accent);
 }
 
-/* Underline slides in from the left and out to the right */
+/* Underline grows in from both sides and meets in the middle */
 .nav-links a {
     position: relative;
     padding: 0.25rem 0;
@@ -117,16 +117,15 @@ nav li a:hover {
     right: 0;
     bottom: 0;
     height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 300ms ease;
+    background:
+        linear-gradient(var(--accent), var(--accent)) left / 0% 100% no-repeat,
+        linear-gradient(var(--accent), var(--accent)) right / 0% 100% no-repeat;
+    transition: background-size 600ms ease-in-out;
 }
 
 .nav-links a:hover::after,
 .nav-links a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
+    background-size: 51% 100%;
 }
 
 .logo {
