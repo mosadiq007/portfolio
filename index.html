@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musadiq Pazhohish | Portfolio</title>
-    <meta name="description" content="The portfolio of Musadiq Pazhohish: projects, background and contact details.">
+    <meta name="description" content="Portfolio von Musadiq Pazhohish: Projekte, Werdegang und Kontakt.">
+    <link rel="alternate" hreflang="de" href="https://mosadiq007.github.io/html-css-js-portfolio/">
+    <link rel="alternate" hreflang="en" href="https://mosadiq007.github.io/html-css-js-portfolio/en.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
@@ -12,32 +14,40 @@
     <link rel="stylesheet" href="mediaqueries.css">
 </head>
 <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
     <header>
-        <nav id="desktop-nav" aria-label="Main">
+        <nav id="desktop-nav" aria-label="Hauptnavigation">
             <a class="logo" href="#top">Musadiq Pazhohish</a>
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#background">Background</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about">Über mich</a></li>
+                <li><a href="#background">Werdegang</a></li>
+                <li><a href="#projects">Projekte</a></li>
+                <li><a href="#contact">Kontakt</a></li>
             </ul>
+            <div class="language-switch" role="group" aria-label="Sprache">
+                <a href="index.html" lang="de" hreflang="de" aria-label="Deutsch (DE)" aria-current="page">DE</a>
+                <a href="en.html" lang="en" hreflang="en" aria-label="English (EN)">EN</a>
+            </div>
         </nav>
 
-        <nav id="hamburger-nav" aria-label="Main">
+        <nav id="hamburger-nav" aria-label="Hauptnavigation">
             <a class="logo" href="#top">Musadiq Pazhohish</a>
+            <div class="language-switch" role="group" aria-label="Sprache">
+                <a href="index.html" lang="de" hreflang="de" aria-label="Deutsch (DE)" aria-current="page">DE</a>
+                <a href="en.html" lang="en" hreflang="en" aria-label="English (EN)">EN</a>
+            </div>
             <div class="hamburger-menu">
-                <button class="hamburger-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+                <button class="hamburger-icon" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu-links">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
                 <ul class="menu-links" id="menu-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#background">Background</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#about">Über mich</a></li>
+                    <li><a href="#background">Werdegang</a></li>
+                    <li><a href="#projects">Projekte</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
                 </ul>
             </div>
         </nav>
@@ -45,25 +55,28 @@
 
     <main id="main">
         <section id="profile">
+            <div class="profile-text">
             <h1>Musadiq Pazhohish</h1>
-            <p class="intro">Computer science Master’s student at TU Clausthal, working with Python and web technologies.</p>
+            <p class="intro">Masterstudent der Informatik an der TU Clausthal mit Schwerpunkt auf Python und Webtechnologien.</p>
             <div class="buttons">
-                <a class="button button-solid" href="#projects">See my projects</a>
-                <a class="button" href="#contact">Contact me</a>
+                <a class="button button-solid" href="#projects">Projekte ansehen</a>
+                <a class="button" href="#contact">Kontakt aufnehmen</a>
             </div>
+            </div>
+            <img class="portrait" src="assets/portrait.jpg" width="709" height="886" alt="Porträt von Musadiq Pazhohish">
         </section>
 
         <section id="about">
-            <h2>About</h2>
+            <h2>Über mich</h2>
             <div class="section-body">
-                <p>I am studying for a Master’s in computer science at TU Clausthal in Germany, after a Bachelor’s in the same subject at Kardan University in Kabul. I work mainly with Python, HTML, CSS and JavaScript. Away from the screen I play football, travel and read.</p>
+                <p>Ich studiere Informatik im Master an der TU Clausthal. Meinen Bachelor in Informatik habe ich an der Kardan Universität in Kabul gemacht. Ich arbeite vor allem mit Python, HTML, CSS und JavaScript. In meiner Freizeit spiele ich Fußball, reise und lese gern.</p>
             </div>
         </section>
 
         <section id="background">
-            <h2>Background</h2>
+            <h2>Werdegang</h2>
             <div class="section-body">
-                <h3>Skills</h3>
+                <h3>Kenntnisse</h3>
                 <ul class="skills">
                     <li>Python</li>
                     <li>HTML</li>
@@ -74,60 +87,60 @@
                     <li>Microsoft Office</li>
                 </ul>
 
-                <h3>Languages</h3>
+                <h3>Sprachen</h3>
                 <ul class="skills">
-                    <li>Persian (native)</li>
-                    <li>German (C1, telc certificate)</li>
-                    <li>English (fluent)</li>
-                    <li>Pashto (fluent)</li>
+                    <li>Persisch (Muttersprache)</li>
+                    <li>Deutsch (C1, telc-Zertifikat)</li>
+                    <li>Englisch (fließend)</li>
+                    <li>Paschtu (fließend)</li>
                 </ul>
 
-                <h3>Education</h3>
+                <h3>Bildung</h3>
                 <!-- Copy one <li> block for each course or job. -->
                 <ul class="timeline">
                     <li>
-                        <span class="dates">Since 2026</span>
+                        <span class="dates">Seit 2026</span>
                         <div>
-                            <h4>Master’s in Computer Science</h4>
-                            <p>Clausthal University of Technology (TU Clausthal)</p>
+                            <h4>Masterstudium Informatik</h4>
+                            <p>Technische Universität Clausthal</p>
                         </div>
                     </li>
                     <li>
                         <span class="dates">2021 – 2025</span>
                         <div>
-                            <h4>Bachelor’s in Computer Science</h4>
-                            <p>Kardan University, Kabul</p>
+                            <h4>Bachelorstudium Informatik</h4>
+                            <p>Kardan Universität, Kabul</p>
                         </div>
                     </li>
                     <li>
                         <span class="dates">2019</span>
                         <div>
-                            <h4>Secondary school diploma (Abitur)</h4>
-                            <p>Abdul Rahim Shaheed School, Kabul</p>
+                            <h4>Abitur</h4>
+                            <p>Abdul Rahim Shaheed Schule, Kabul</p>
                         </div>
                     </li>
                 </ul>
 
-                <h3 class="subheading">Certificates</h3>
+                <h3 class="subheading">Qualifikationen</h3>
                 <ul class="timeline">
                     <li>
                         <span class="dates">2025</span>
                         <div>
-                            <h4>German B2 certificate</h4>
-                            <p>Mariaspring language school, Clausthal-Zellerfeld</p>
+                            <h4>B2-Zertifikat Deutsch</h4>
+                            <p>Mariaspring Sprachschule, Clausthal-Zellerfeld</p>
                         </div>
                     </li>
                     <li>
                         <span class="dates">2022 – 2023</span>
                         <div>
-                            <h4>IT Diploma (Networking)</h4>
+                            <h4>IT-Diplom (Netzwerk)</h4>
                             <p>Kara Academy, Kabul</p>
                         </div>
                     </li>
                     <li>
                         <span class="dates">2021 – 2022</span>
                         <div>
-                            <h4>English Diploma</h4>
+                            <h4>Englisch-Diplom</h4>
                             <p>Kara Academy, Kabul</p>
                         </div>
                     </li>
@@ -136,22 +149,27 @@
         </section>
 
         <section id="projects">
-            <h2>Projects</h2>
+            <h2>Projekte</h2>
             <!-- Copy one <article> block for each project. -->
             <div class="section-body">
                 <article class="project">
-                    <h3>This portfolio</h3>
-                    <p>A responsive site in plain HTML, CSS and JavaScript, with no frameworks or build step.</p>
-                    <a href="https://github.com/mosadiq007/html-css-js-portfolio">View the code</a>
+                    <h3>Schreierkennung</h3>
+                    <p>Ein Python-Programm, das über das Mikrofon aufnimmt und erkennt, ob jemand schreit. Es berechnet Audiomerkmale mit librosa und klassifiziert sie mit einem Random Forest aus scikit-learn. Universitätsprojekt, 2024.</p>
+                    <a href="https://github.com/mosadiq007/html-css-js-portfolio/tree/main/projects/scream-detection">Code ansehen</a>
+                </article>
+                <article class="project">
+                    <h3>Dieses Portfolio</h3>
+                    <p>Eine responsive Website auf Deutsch und Englisch, geschrieben in reinem HTML, CSS und JavaScript, ohne Frameworks oder Build-Schritt.</p>
+                    <a href="https://github.com/mosadiq007/html-css-js-portfolio">Code ansehen</a>
                 </article>
             </div>
         </section>
 
         <section id="contact">
-            <h2>Contact</h2>
+            <h2>Kontakt</h2>
             <div class="section-body">
                 <ul class="contact-links">
-                    <li><span>Email</span> <a href="mailto:musadiqpazhohish@gmail.com">musadiqpazhohish@gmail.com</a></li>
+                    <li><span>E-Mail</span> <a href="mailto:musadiqpazhohish@gmail.com">musadiqpazhohish@gmail.com</a></li>
                     <li><span>GitHub</span> <a href="https://github.com/mosadiq007">mosadiq007</a></li>
                 </ul>
             </div>
@@ -160,7 +178,7 @@
 
     <footer>
         <p>&copy; 2026 Musadiq Pazhohish</p>
-        <a href="#top">Back to top</a>
+        <a href="#top">Nach oben</a>
     </footer>
 
     <script src="script.js"></script>
