@@ -169,3 +169,100 @@ themeButtons.forEach((button) => {
 });
 
 showThemeState();
+
+document.querySelectorAll(".skills").forEach((list) => {
+    [...list.children].forEach((item, index) => item.style.setProperty("--i", index));
+});
+
+// Thin line under the top bar that shows how far you have scrolled
+const progressLine = document.createElement("div");
+progressLine.className = "scroll-progress";
+document.querySelector("header").append(progressLine);
+
+function updateProgress() {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    progressLine.style.setProperty("--progress", distance > 0 ? Math.min(window.scrollY / distance, 1) : 0);
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+updateProgress();
+
+// Sound wave behind the intro: it swells near the mouse
+const canvas = document.createElement("canvas");
+canvas.className = "sound-wave";
+canvas.setAttribute("aria-hidden", "true");
+profile.prepend(canvas);
+
+const context = canvas.getContext("2d");
+const waves = [
+    { height: 38, length: 0.013, speed: 1.1, opacity: 0.8 },
+    { height: 30, length: 0.021, speed: -1.5, opacity: 0.5 },
+    { height: 40, length: 0.008, speed: 0.7, opacity: 0.35 },
+    { height: 22, length: 0.032, speed: 2.1, opacity: 0.3 },
+];
+const pointer = { x: 0, strength: 0, target: 0 };
+let waveWidth = 0;
+let waveHeight = 0;
+let waveFrame = 0;
+
+function resizeWave() {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    waveWidth = profile.clientWidth;
+    waveHeight = profile.clientHeight;
+    canvas.width = waveWidth * scale;
+    canvas.height = waveHeight * scale;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    drawWave(performance.now());
+}
+
+function drawWave(now) {
+    const time = now / 1000;
+    const middle = waveHeight - 52;
+    pointer.strength += (pointer.target - pointer.strength) * 0.05;
+
+    context.clearRect(0, 0, waveWidth, waveHeight);
+    context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent");
+    context.lineWidth = 1.5;
+
+    waves.forEach((wave) => {
+        context.globalAlpha = wave.opacity;
+        context.beginPath();
+        for (let x = 0; x <= waveWidth; x += 4) {
+            const edges = Math.sin((x / waveWidth) * Math.PI);
+            const pulse = 0.6 + 0.4 * Math.sin(x * 0.006 - time * 0.9);
+            const near = Math.exp(-(((x - pointer.x) / 140) ** 2)) * pointer.strength;
+            const ripple = Math.sin(x * 0.07 - time * 7) * near * 14;
+            const y = middle + Math.sin(x * wave.length + time * wave.speed) * wave.height * edges * pulse + ripple;
+            if (x === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+        }
+        context.stroke();
+    });
+}
+
+function animateWave(now) {
+    drawWave(now);
+    waveFrame = requestAnimationFrame(animateWave);
+}
+
+new ResizeObserver(resizeWave).observe(profile);
+
+if (reduceMotion) {
+    // No movement: redraw only when the colours change
+    new MutationObserver(() => drawWave(0)).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+} else {
+    // Run only while the intro is on screen
+    new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(waveFrame);
+        if (entry.isIntersecting) waveFrame = requestAnimationFrame(animateWave);
+    }).observe(profile);
+
+    profile.addEventListener("pointermove", (event) => {
+        pointer.x = event.clientX - profile.getBoundingClientRect().left;
+        pointer.target = 1;
+    });
+    profile.addEventListener("pointerleave", () => {
+        pointer.target = 0;
+    });
+}

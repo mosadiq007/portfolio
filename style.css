@@ -289,6 +289,19 @@ nav li a.active {
     padding: 0.75rem 0;
 }
 
+/* SCROLL PROGRESS (added by script.js) */
+
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+}
+
 /* SECTIONS */
 
 section {
@@ -318,10 +331,26 @@ h4 {
 /* PROFILE */
 
 #profile {
+    position: relative;
     grid-template-columns: 1fr minmax(220px, 340px);
     gap: 3rem;
     align-items: center;
     min-height: 75vh;
+}
+
+/* Moving sound wave behind the intro (drawn by script.js) */
+.sound-wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.profile-text,
+.portrait {
+    position: relative;
+    z-index: 1;
 }
 
 .profile-text {
@@ -438,12 +467,43 @@ h1 {
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 1rem;
+    position: relative;
     padding: 1.25rem 0;
-    border-bottom: 1px solid var(--line);
 }
 
-.timeline li:last-child {
-    border-bottom: 0;
+.timeline h4 {
+    transition: color 500ms var(--smooth), transform 700ms var(--smooth);
+}
+
+.timeline li:hover h4 {
+    color: var(--accent);
+    transform: translateX(8px);
+}
+
+/* Divider lines draw themselves from the left when their row appears */
+.timeline li:not(:last-child)::after,
+.project:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left;
+    transition: transform 1600ms var(--smooth) 200ms;
+}
+
+.timeline li::after {
+    bottom: 0;
+}
+
+.project::before {
+    top: 0;
+}
+
+.reveal:not(.visible)::before,
+.reveal:not(.visible)::after {
+    transform: scaleX(0);
 }
 
 .dates {
@@ -457,13 +517,12 @@ h1 {
 /* PROJECTS */
 
 .project {
+    position: relative;
     padding: 2rem 0;
-    border-top: 1px solid var(--line);
 }
 
 .project:first-child {
     padding-top: 0;
-    border-top: 0;
 }
 
 .project p {
@@ -586,6 +645,22 @@ h1 .letter {
 .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+/* Skills and languages arrive one by one and lift on hover (--i from script.js) */
+.skills li {
+    cursor: default;
+    transition: color 400ms var(--smooth), transform 600ms var(--smooth);
+}
+
+.skills li:hover {
+    color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.skills.reveal.visible li {
+    animation: rise 1000ms var(--smooth) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
 }
 
 /* Switching theme: the new colours spread out in a circle from the button */
