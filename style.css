@@ -14,10 +14,10 @@
 :root[data-theme="dark"] {
     --ink: #e8efec;
     --muted: #a7b5af;
-    --line: #2c3a35;
+    --line: #2f3a36;
     --accent: #5fcfa6;
-    --page: #111a17;
-    --on-accent: #0c1512;
+    --page: #000000;
+    --on-accent: #000000;
     color-scheme: dark;
 }
 
