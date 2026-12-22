@@ -47,11 +47,17 @@
         scroll-behavior: auto;
     }
 
-    a, button, .hamburger-icon span, .nav-links a::after {
+    a, button, .button, .hamburger-icon span, .nav-links a::after, .project a::after, .theme-toggle svg {
         transition: none;
     }
 
-    .profile-text > *, .portrait {
+    .button:hover, .button:focus-visible, .button:active,
+    .project a:hover::after, .project a:focus-visible::after,
+    .theme-toggle:hover svg, .theme-toggle:active svg {
+        transform: none;
+    }
+
+    .profile-text > *, .portrait, .contact-links a:hover, .contact-links a:focus-visible {
         animation: none;
     }
 }

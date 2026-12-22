@@ -210,6 +210,18 @@ nav li a.active {
     stroke-linejoin: round;
 }
 
+.theme-toggle svg {
+    transition: transform 400ms ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(45deg);
+}
+
+.theme-toggle:active svg {
+    transform: rotate(45deg) scale(0.8);
+}
+
 .theme-toggle .sun,
 [data-theme="dark"] .theme-toggle .moon {
     display: none;
@@ -344,24 +356,43 @@ h1 {
     gap: 1rem;
 }
 
+/* On hover a colour sweeps in from the left and the button lifts */
 .button {
+    --fill: var(--accent);
     padding: 0.75rem 1.5rem;
     border: 1px solid var(--accent);
     border-radius: 4px;
     font-weight: 500;
     text-decoration: none;
+    background: linear-gradient(var(--fill), var(--fill)) left / 0% 100% no-repeat border-box;
+    transition: background-size 400ms ease, color 250ms ease, border-color 400ms ease,
+        transform 250ms ease, box-shadow 250ms ease;
 }
 
-.button-solid,
-.button:hover {
-    background: var(--accent);
+.button-solid {
+    --fill: var(--ink);
+    background-color: var(--accent);
     color: var(--on-accent);
 }
 
-.button-solid:hover {
-    background: var(--ink);
-    border-color: var(--ink);
+.button:hover,
+.button:focus-visible {
+    background-size: 100% 100%;
+    border-color: var(--fill);
+    color: var(--on-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.2);
+}
+
+.button-solid:hover,
+.button-solid:focus-visible {
     color: var(--page);
+}
+
+.button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+    transition-duration: 100ms;
 }
 
 /* ABOUT */
@@ -416,7 +447,37 @@ h1 {
     margin: 0.5rem 0 0.75rem;
 }
 
+/* Arrow slides forward on hover */
+.project a::after {
+    content: "\2192" / "";
+    display: inline-block;
+    margin-left: 0.4em;
+    transition: transform 250ms ease;
+}
+
+.project a:hover::after,
+.project a:focus-visible::after {
+    transform: translateX(6px);
+}
+
 /* CONTACT */
+
+/* Underline redraws itself from the left on hover */
+.contact-links a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+    animation: redraw 500ms ease;
+}
+
+@keyframes redraw {
+    from {
+        background-size: 0% 1px;
+    }
+}
 
 .contact-links li {
     display: grid;
