@@ -11,6 +11,8 @@ const demoContext = demoCanvas.getContext("2d");
 
 const MODEL_FOLDER = "projects/scream-detection/web/";
 const RECORD_SECONDS = 5;
+const SCREAM_LIMIT = 0.4; // chosen by testing on clips the model had not seen, see the case study
+const SILENCE = 0.0003;
 
 let loadedModel = null;
 let recording = null;
@@ -140,12 +142,13 @@ async function runDemo() {
         const samples = await resample(sound);
         await new Promise((resolve) => setTimeout(resolve, 50)); // let the page show the message first
 
-        if (samples.every((value) => value === 0)) {
+        if (ScreamModel.loudness(samples) < SILENCE) {
             showStatus("silent");
         } else {
-            const probability = predict(ScreamModel.features(samples));
-            const state = probability > 0.5 ? "scream" : "calm";
-            showStatus(state, `${demoText[state]} (${demoText.chance} ${Math.round(probability * 100)} %)`);
+            const probability = predict(ScreamModel.features(ScreamModel.level(samples)));
+            const state = probability > SCREAM_LIMIT ? "scream" : "calm";
+            showStatus(state, `${demoText[state]} (${demoText.chance} ${Math.round(probability * 100)}\u00a0%, ${demoText.limit} ${SCREAM_LIMIT * 100}\u00a0%)`);
+            drawSound(sound.samples); // again, in the colour of the result
         }
     } catch (error) {
         closeMicrophone();

@@ -36,6 +36,14 @@
         max-width: 240px;
     }
 
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        grid-template-columns: 1fr;
+    }
+
     .timeline li {
         grid-template-columns: 1fr;
         gap: 0.25rem;
@@ -52,7 +60,7 @@
         transition: none !important;
     }
 
-    .button:active, .portrait, .project a::after, .theme-toggle svg {
+    .button:active, .portrait, .links a::after, .project a::after, .theme-toggle svg {
         transform: none !important;
     }
 }

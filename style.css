@@ -8,6 +8,7 @@
     --page: #ffffff;
     --on-accent: #ffffff;
     --alert: #b3261e;
+    --surface: #eef4f1;
     --gutter: clamp(1.25rem, 6vw, 6rem);
     --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
@@ -21,6 +22,7 @@
     --page: #000000;
     --on-accent: #000000;
     --alert: #ff8a7a;
+    --surface: #0e1613;
     color-scheme: dark;
 }
 
@@ -373,6 +375,10 @@ h1 {
     font-size: 1.25rem;
 }
 
+.place {
+    margin-top: -1.25rem;
+}
+
 .buttons {
     display: flex;
     flex-wrap: wrap;
@@ -441,11 +447,18 @@ h1 {
 
 /* BACKGROUND */
 
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 2rem;
+.facts {
     margin: 0.75rem 0 3rem;
+}
+
+.facts div {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+    padding: 0.375rem 0;
+}
+
+.facts dt {
     color: var(--muted);
 }
 
@@ -468,7 +481,7 @@ h1 {
 
 /* Divider lines draw themselves from the left when their row appears */
 .timeline li:not(:last-child)::after,
-.project:not(:first-child)::before {
+.project::before {
     content: "";
     position: absolute;
     left: 0;
@@ -502,13 +515,42 @@ h1 {
 
 /* PROJECTS */
 
-.project {
-    position: relative;
-    padding: 2rem 0;
+#projects {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
 }
 
-.project:first-child {
-    padding-top: 0;
+.feature {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+}
+
+.feature h3 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.feature-text p {
+    margin-top: 1rem;
+}
+
+.feature-text .result {
+    color: var(--ink);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.project {
+    position: relative;
+    margin-top: 1.5rem;
+    padding: 2.5rem 0 0;
 }
 
 .project p {
@@ -516,6 +558,7 @@ h1 {
 }
 
 /* Arrow slides forward on hover */
+.links a::after,
 .project a::after {
     content: "\2192" / "";
     display: inline-block;
@@ -523,6 +566,8 @@ h1 {
     transition: transform 700ms var(--smooth);
 }
 
+.links a:hover::after,
+.links a:focus-visible::after,
 .project a:hover::after,
 .project a:focus-visible::after {
     transform: translateX(6px);
@@ -531,11 +576,9 @@ h1 {
 /* MICROPHONE DEMO (see demo.js) */
 
 .demo {
-    max-width: 60ch;
-    margin-top: 1.5rem;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
     border-radius: 4px;
+    background: var(--surface);
 }
 
 .demo[hidden] {
@@ -545,8 +588,8 @@ h1 {
 .demo canvas {
     display: block;
     width: 100%;
-    height: 110px;
-    margin: 0.75rem 0;
+    height: clamp(130px, 18vw, 220px);
+    margin: 1.25rem 0;
     color: var(--accent);
 }
 
@@ -592,7 +635,107 @@ h1 {
     font-size: 0.875rem;
 }
 
+/* CASE STUDY PAGES */
+
+.case-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-top: clamp(4rem, 10vw, 8rem);
+    padding-bottom: clamp(4rem, 10vw, 8rem);
+}
+
+.case h1 {
+    max-width: none;
+    font-size: clamp(2.25rem, 8vw, 6rem);
+}
+
+.prose {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.prose > p,
+.limits {
+    max-width: 62ch;
+    font-size: 1.125rem;
+    color: var(--ink);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    list-style-position: inside;
+}
+
+.steps li::marker {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.steps h3 {
+    display: inline;
+}
+
+.steps p {
+    margin-top: 0.5rem;
+}
+
+.limits {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.matrix {
+    width: 100%;
+    max-width: 44rem;
+    margin: 1rem 0;
+    border-spacing: 4px;
+    table-layout: fixed;
+}
+
+.matrix caption {
+    margin-bottom: 0.75rem;
+    text-align: left;
+    color: var(--muted);
+}
+
+.matrix th {
+    padding: 0.5rem 0.5rem 0.5rem 0;
+    font-weight: 500;
+    text-align: left;
+    vertical-align: bottom;
+}
+
+.matrix tbody th {
+    vertical-align: middle;
+}
+
+.matrix tbody td {
+    padding: 1.25rem 1rem;
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.matrix td.right {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
 /* CONTACT */
+
+.hello {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+}
 
 /* Underline redraws itself from the left on hover */
 .contact-links a {
@@ -670,10 +813,16 @@ h1 .letter {
     animation-delay: calc(var(--i) * 45ms);
 }
 
-.profile-text > .intro {
+.profile-text > .intro,
+.profile-text > .place {
     animation: rise 1200ms var(--smooth) 500ms backwards;
 }
 
+.case-intro > .intro {
+    animation: rise 1200ms var(--smooth) 500ms backwards;
+}
+
+.case-intro > .buttons,
 .profile-text > .buttons {
     animation: rise 1200ms var(--smooth) 650ms backwards;
 }
@@ -695,22 +844,6 @@ h1 .letter {
 .reveal.visible {
     opacity: 1;
     transform: none;
-}
-
-/* Skills and languages arrive one by one and lift on hover (--i from script.js) */
-.skills li {
-    cursor: default;
-    transition: color 400ms var(--smooth), transform 600ms var(--smooth);
-}
-
-.skills li:hover {
-    color: var(--accent);
-    transform: translateY(-4px);
-}
-
-.skills.reveal.visible li {
-    animation: rise 1000ms var(--smooth) backwards;
-    animation-delay: calc(var(--i, 0) * 80ms);
 }
 
 /* Switching theme: the new colours spread out in a circle from the button */

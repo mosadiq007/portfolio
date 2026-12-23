@@ -8,6 +8,8 @@ const ScreamModel = (() => {
     const HOP = 512;
     const BINS = SIZE / 2 + 1;
     const MELS = 128;
+    const LEVEL = 0.16; // -16 dB, close to the typical training clip
+    const MAX_GAIN = 32; // 30 dB
     const TEMPO_WINDOW = Math.floor((8 * RATE) / HOP);
     const FREQUENCIES = Float64Array.from({ length: BINS }, (_, i) => (i * RATE) / SIZE);
 
@@ -245,6 +247,26 @@ const ScreamModel = (() => {
         ];
     }
 
+    // Average loudness of the sound, measured like the loudness feature
+    function loudness(samples) {
+        let sum = 0;
+        let count = 0;
+        for (let start = 0; start + HOP <= samples.length; start += HOP) {
+            let power = 0;
+            for (let i = start; i < start + HOP; i++) power += samples[i] ** 2;
+            sum += Math.sqrt(power / HOP);
+            count += 1;
+        }
+        return sum / count;
+    }
+
+    // The model uses loudness, so a quiet microphone would hide screams.
+    // This brings every recording to the same loudness, with a limit so silence is not blown up.
+    function level(samples) {
+        const gain = Math.min(LEVEL / Math.max(loudness(samples), 1e-9), MAX_GAIN);
+        return samples.map((value) => value * gain);
+    }
+
     // info: scaling values and tree starts. buffer: thresholds, right branches and feature numbers.
     // The left branch of a node is always the next node.
     function create(info, buffer) {
@@ -272,5 +294,5 @@ const ScreamModel = (() => {
         return create(info, buffer);
     }
 
-    return { RATE, features, create, load };
+    return { RATE, loudness, level, features, create, load };
 })();

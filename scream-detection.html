@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scream detection | Musadiq Pazhohish</title>
+    <meta name="description" content="Case study: how a random forest in Python detects screams, how well it works and where its limits are.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scream detection">
+    <meta property="og:description" content="Case study: how a random forest in Python detects screams, how well it works and where its limits are.">
+    <meta property="og:url" content="https://mosadiq007.github.io/portfolio/scream-detection.html">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:image" content="https://mosadiq007.github.io/portfolio/assets/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mosadiq007.github.io/portfolio/scream-detection.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b50'/%3E%3Cpath d='M7 14v4M12 9v14M17 5v22M22 11v10M27 14v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="alternate" hreflang="de" href="https://mosadiq007.github.io/portfolio/schreierkennung.html">
+    <link rel="alternate" hreflang="en" href="https://mosadiq007.github.io/portfolio/scream-detection.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+    <script>
+        // Set the theme before the page is drawn, so it does not flash
+        (() => {
+            let theme = null;
+            try { theme = localStorage.getItem("theme"); } catch {}
+            if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="mediaqueries.css?v=18">
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <nav id="desktop-nav" aria-label="Main">
+            <a class="logo" href="en.html">Musadiq Pazhohish</a>
+            <ul class="nav-links">
+                <li><a href="en.html#projects">Projects</a></li>
+                <li><a href="en.html#about">About</a></li>
+                <li><a href="en.html#background">Background</a></li>
+                <li><a href="en.html#contact">Contact</a></li>
+            </ul>
+            <div class="language-switch" role="group" aria-label="Language">
+                <a href="schreierkennung.html" lang="de" hreflang="de" aria-label="Deutsch (DE)">DE</a>
+                <a href="scream-detection.html" lang="en" hreflang="en" aria-label="English (EN)" aria-current="page">EN</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+        </nav>
+
+        <nav id="hamburger-nav" aria-label="Main">
+            <a class="logo" href="en.html">Musadiq Pazhohish</a>
+            <div class="language-switch" role="group" aria-label="Language">
+                <a href="schreierkennung.html" lang="de" hreflang="de" aria-label="Deutsch (DE)">DE</a>
+                <a href="scream-detection.html" lang="en" hreflang="en" aria-label="English (EN)" aria-current="page">EN</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <div class="hamburger-menu">
+                <button class="hamburger-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="menu-links" id="menu-links">
+                    <li><a href="en.html#projects">Projects</a></li>
+                    <li><a href="en.html#about">About</a></li>
+                    <li><a href="en.html#background">Background</a></li>
+                    <li><a href="en.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="case">
+        <section class="case-intro">
+            <h1>Scream detection</h1>
+            <p class="intro">A program that records five seconds of sound and decides whether someone is screaming. University project, 2024.</p>
+            <div class="buttons">
+                <a class="button button-solid" href="en.html#demo">Try the demo</a>
+                <a class="button" href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">View the code</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>How it works</h2>
+            <div class="section-body prose">
+                <ol class="steps">
+                    <li>
+                        <h3>Record</h3>
+                        <p>Five seconds of sound from the microphone, at 22,050 values per second.</p>
+                    </li>
+                    <li>
+                        <h3>Describe</h3>
+                        <p>librosa turns it into 38 numbers, for example about timbre, pitch, loudness and tempo.</p>
+                    </li>
+                    <li>
+                        <h3>Decide</h3>
+                        <p>A random forest of 100 decision trees gives a score between 0 and 100%.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <h2>Results</h2>
+            <div class="section-body prose">
+                <p>Tested on 3,487 recordings, 860 of them with screams. The model was trained five times on 80% of the recordings and tested on the other 20%, so every recording was judged by a model that had never heard it.</p>
+                <table class="matrix">
+                    <caption>Results for all 3,487 recordings, five seconds each</caption>
+                    <thead>
+                        <tr><td></td><th scope="col">Scream detected</th><th scope="col">No scream detected</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Scream</th><td class="right">553</td><td>307</td></tr>
+                        <tr><th scope="row">Other sound</th><td>325</td><td class="right">2,302</td></tr>
+                    </tbody>
+                </table>
+                <p>Overall, 82% of the answers are correct. That sounds better than it is: always answering “no scream” would already be right 75% of the time on this data. The more telling number is that 64% of the screams are found.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>The problem with quiet recordings</h2>
+            <div class="section-body prose">
+                <p>Loudness is one of the 38 features, so the model often missed quiet screams. On recordings that were 20 decibels quieter, it found only 31% of the screams.</p>
+                <p>The demo now brings every recording to the same loudness and counts a score above 40% as a scream, instead of 50%. It finds 64% of the screams this way, on quiet recordings too. The cost is more false alarms: 12% instead of 5%.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>In the browser</h2>
+            <div class="section-body prose">
+                <p>The trained model runs on this website without a server. The 38 features are recalculated in JavaScript and the 100 trees are loaded from a small file. On 39 recordings used for comparison, Python and the browser gave the same answer every time. The recording never leaves the device.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Limits and next steps</h2>
+            <div class="section-body prose">
+                <ul class="limits">
+                    <li>About one in three screams is missed. The program is not suitable for real emergencies.</li>
+                    <li>All features are averages over the whole recording, so a short scream is easily lost. Shorter sections could help.</li>
+                    <li>A neural network that works directly on the spectrogram would be the next useful comparison.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Musadiq Pazhohish</p>
+        <a href="en.html">Back to the home page</a>
+    </footer>
+
+    <script src="script.js?v=18"></script>
+</body>
+</html>

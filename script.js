@@ -64,7 +64,7 @@ document.querySelectorAll(".button").forEach((button) => {
 const profile = document.querySelector("#profile");
 const portrait = document.querySelector(".portrait");
 
-if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+if (portrait && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     profile.addEventListener("pointermove", (event) => {
         const box = portrait.getBoundingClientRect();
         const x = (event.clientX - box.left - box.width / 2) / window.innerWidth;
@@ -89,7 +89,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
         });
     }, { rootMargin: "0px 0px -8% 0px" });
 
-    const items = "section:not(#profile) h2, .section-body > :not(.timeline), .timeline li";
+    const items = "section:not(#profile) h2, .section-body > :not(.timeline), .timeline li, .feature-text, .project";
     document.querySelectorAll(items).forEach((item) => {
         if (item.getBoundingClientRect().top < window.innerHeight) return;
         item.classList.add("reveal");
@@ -169,10 +169,6 @@ themeButtons.forEach((button) => {
 });
 
 showThemeState();
-
-document.querySelectorAll(".skills").forEach((list) => {
-    [...list.children].forEach((item, index) => item.style.setProperty("--i", index));
-});
 
 // Thin line under the top bar that shows how far you have scrolled
 const progressLine = document.createElement("div");

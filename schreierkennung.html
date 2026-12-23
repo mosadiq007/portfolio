@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schreierkennung | Musadiq Pazhohish</title>
+    <meta name="description" content="Fallstudie: Wie ein Random Forest in Python Schreie erkennt, wie gut er ist und wo seine Grenzen liegen.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Schreierkennung">
+    <meta property="og:description" content="Fallstudie: Wie ein Random Forest in Python Schreie erkennt, wie gut er ist und wo seine Grenzen liegen.">
+    <meta property="og:url" content="https://mosadiq007.github.io/portfolio/schreierkennung.html">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:image" content="https://mosadiq007.github.io/portfolio/assets/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mosadiq007.github.io/portfolio/schreierkennung.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b50'/%3E%3Cpath d='M7 14v4M12 9v14M17 5v22M22 11v10M27 14v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="alternate" hreflang="de" href="https://mosadiq007.github.io/portfolio/schreierkennung.html">
+    <link rel="alternate" hreflang="en" href="https://mosadiq007.github.io/portfolio/scream-detection.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+    <script>
+        // Set the theme before the page is drawn, so it does not flash
+        (() => {
+            let theme = null;
+            try { theme = localStorage.getItem("theme"); } catch {}
+            if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="mediaqueries.css?v=18">
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header>
+        <nav id="desktop-nav" aria-label="Hauptnavigation">
+            <a class="logo" href="index.html">Musadiq Pazhohish</a>
+            <ul class="nav-links">
+                <li><a href="index.html#projects">Projekte</a></li>
+                <li><a href="index.html#about">Über mich</a></li>
+                <li><a href="index.html#background">Werdegang</a></li>
+                <li><a href="index.html#contact">Kontakt</a></li>
+            </ul>
+            <div class="language-switch" role="group" aria-label="Sprache">
+                <a href="schreierkennung.html" lang="de" hreflang="de" aria-label="Deutsch (DE)" aria-current="page">DE</a>
+                <a href="scream-detection.html" lang="en" hreflang="en" aria-label="English (EN)">EN</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Dunkles Design" aria-pressed="false">
+                <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+        </nav>
+
+        <nav id="hamburger-nav" aria-label="Hauptnavigation">
+            <a class="logo" href="index.html">Musadiq Pazhohish</a>
+            <div class="language-switch" role="group" aria-label="Sprache">
+                <a href="schreierkennung.html" lang="de" hreflang="de" aria-label="Deutsch (DE)" aria-current="page">DE</a>
+                <a href="scream-detection.html" lang="en" hreflang="en" aria-label="English (EN)">EN</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Dunkles Design" aria-pressed="false">
+                <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <div class="hamburger-menu">
+                <button class="hamburger-icon" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="menu-links" id="menu-links">
+                    <li><a href="index.html#projects">Projekte</a></li>
+                    <li><a href="index.html#about">Über mich</a></li>
+                    <li><a href="index.html#background">Werdegang</a></li>
+                    <li><a href="index.html#contact">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="case">
+        <section class="case-intro">
+            <h1>Schreierkennung</h1>
+            <p class="intro">Ein Programm, das fünf Sekunden Ton aufnimmt und entscheidet, ob jemand schreit. Universitätsprojekt, 2024.</p>
+            <div class="buttons">
+                <a class="button button-solid" href="index.html#demo">Demo ausprobieren</a>
+                <a class="button" href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">Code ansehen</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>So funktioniert es</h2>
+            <div class="section-body prose">
+                <ol class="steps">
+                    <li>
+                        <h3>Aufnehmen</h3>
+                        <p>Fünf Sekunden Ton vom Mikrofon, mit 22.050 Werten pro Sekunde.</p>
+                    </li>
+                    <li>
+                        <h3>Beschreiben</h3>
+                        <p>librosa berechnet daraus 38 Zahlen, zum Beispiel zu Klangfarbe, Tonhöhen, Lautstärke und Tempo.</p>
+                    </li>
+                    <li>
+                        <h3>Entscheiden</h3>
+                        <p>Ein Random Forest aus 100 Entscheidungsbäumen gibt einen Wert zwischen 0 und 100 % aus.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <h2>Ergebnis</h2>
+            <div class="section-body prose">
+                <p>Getestet mit 3.487 Aufnahmen, davon 860 mit Schreien. Das Modell wurde fünfmal mit je 80 % der Aufnahmen trainiert und mit den übrigen 20 % geprüft. So wurde jede Aufnahme von einem Modell bewertet, das sie nicht kannte.</p>
+                <table class="matrix">
+                    <caption>Bewertung aller 3.487 Aufnahmen, je fünf Sekunden</caption>
+                    <thead>
+                        <tr><td></td><th scope="col">Schrei erkannt</th><th scope="col">Kein Schrei erkannt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Schrei</th><td class="right">553</td><td>307</td></tr>
+                        <tr><th scope="row">Anderes Geräusch</th><td>325</td><td class="right">2.302</td></tr>
+                    </tbody>
+                </table>
+                <p>Insgesamt stimmen 82 % der Antworten. Das klingt besser, als es ist: Wer immer „kein Schrei“ sagt, liegt bei diesen Daten schon in 75 % der Fälle richtig. Aussagekräftiger ist, dass 64 % der Schreie gefunden werden.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Das Problem mit leisen Aufnahmen</h2>
+            <div class="section-body prose">
+                <p>Die Lautstärke ist eines der 38 Merkmale. Deshalb hat das Modell leise Schreie oft übersehen. Bei Aufnahmen, die 20 Dezibel leiser waren, fand es nur noch 31 % der Schreie.</p>
+                <p>Die Demo bringt jetzt jede Aufnahme auf die gleiche Lautstärke und wertet schon ab 40 % statt ab 50 % als Schrei. Damit findet sie 64 % der Schreie, auch bei leisen Aufnahmen. Der Preis dafür: Die Fehlalarme steigen von 5 % auf 12 %.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Im Browser</h2>
+            <div class="section-body prose">
+                <p>Das trainierte Modell läuft auf dieser Website ohne Server. Die 38 Merkmale werden in JavaScript nachgerechnet und die 100 Bäume aus einer kleinen Datei geladen. Bei 39 Vergleichsaufnahmen kamen Python und Browser jedes Mal zur gleichen Antwort. Die Aufnahme verlässt dabei nie das Gerät.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Grenzen und nächste Schritte</h2>
+            <div class="section-body prose">
+                <ul class="limits">
+                    <li>Etwa jeder dritte Schrei wird übersehen. Für echte Notfälle ist das Programm nicht geeignet.</li>
+                    <li>Alle Merkmale sind Mittelwerte über die ganze Aufnahme. Ein kurzer Schrei geht darin leicht unter. Kürzere Abschnitte könnten helfen.</li>
+                    <li>Ein neuronales Netz, das direkt mit dem Spektrogramm arbeitet, wäre der nächste sinnvolle Vergleich.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Musadiq Pazhohish</p>
+        <a href="index.html">Zurück zur Startseite</a>
+    </footer>
+
+    <script src="script.js?v=18"></script>
+</body>
+</html>

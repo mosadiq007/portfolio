@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musadiq Pazhohish | Portfolio</title>
-    <meta name="description" content="The portfolio of Musadiq Pazhohish: projects, background and contact details.">
+    <meta name="description" content="Computer science master's student at TU Clausthal. Projects in Python and web technologies, including a scream detector you can try in the browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Musadiq Pazhohish">
+    <meta property="og:description" content="Computer science master's student at TU Clausthal. Projects in Python and web technologies, including a scream detector you can try in the browser.">
+    <meta property="og:url" content="https://mosadiq007.github.io/portfolio/en.html">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:image" content="https://mosadiq007.github.io/portfolio/assets/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mosadiq007.github.io/portfolio/en.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b50'/%3E%3Cpath d='M7 14v4M12 9v14M17 5v22M22 11v10M27 14v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="alternate" hreflang="de" href="https://mosadiq007.github.io/portfolio/">
     <link rel="alternate" hreflang="en" href="https://mosadiq007.github.io/portfolio/en.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +28,8 @@
             document.documentElement.dataset.theme = theme;
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=15">
-    <link rel="stylesheet" href="mediaqueries.css?v=15">
+    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="mediaqueries.css?v=18">
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,9 +38,9 @@
         <nav id="desktop-nav" aria-label="Main">
             <a class="logo" href="#top">Musadiq Pazhohish</a>
             <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#background">Background</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="language-switch" role="group" aria-label="Language">
@@ -61,9 +70,9 @@
                     <span></span>
                 </button>
                 <ul class="menu-links" id="menu-links">
+                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#background">Background</a></li>
-                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -75,12 +84,45 @@
             <div class="profile-text">
             <h1>Musadiq Pazhohish</h1>
             <p class="intro">Computer science Master’s student at TU Clausthal, working with Python and web technologies.</p>
+            <p class="place">Clausthal-Zellerfeld, Germany. I speak German, English, Persian and Pashto.</p>
             <div class="buttons">
                 <a class="button button-solid" href="#projects">See my projects</a>
                 <a class="button" href="#contact">Contact me</a>
             </div>
             </div>
             <img class="portrait" src="assets/portrait.webp" width="709" height="886" alt="Portrait of Musadiq Pazhohish">
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <article class="feature">
+                <div class="feature-text">
+                    <h3>Scream detection</h3>
+                    <p>A Python program that records five seconds of sound and detects whether someone is screaming. It calculates 38 audio features with librosa and classifies them with a random forest from scikit-learn.</p>
+                    <p class="result">In a test on recordings the model had never heard, it found 64% of the screams and gave a false alarm on 12% of the other sounds.</p>
+                    <p class="meta">University project, 2024</p>
+                    <p class="links">
+                        <a href="scream-detection.html">Read the case study</a>
+                        <a href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">View the code</a>
+                    </p>
+                </div>
+                <div class="demo" id="demo" hidden data-state="idle"
+                    data-again="Record again" data-idle="Ready" data-waiting="Please allow the microphone …" data-recording="Recording …" data-thinking="Model is working …" data-scream="Scream detected" data-calm="No scream detected" data-chance="model score" data-limit="limit" data-silent="No sound arrived. Please check your microphone." data-denied="No access to the microphone. You can allow it in your browser settings." data-failed="The demo could not be started.">
+                    <h4>Try it live</h4>
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="demo-controls">
+                        <button class="button" type="button">Record 5 seconds</button>
+                        <p class="demo-status" role="status">Ready</p>
+                    </div>
+                    <p class="demo-note">This runs my trained model directly in your browser. It can make mistakes. Your recording is neither stored nor sent anywhere.</p>
+                </div>
+            </article>
+            <!-- Copy one <article> block for each further project. -->
+            <article class="project">
+                <h3>This portfolio</h3>
+                <p>A responsive site in German and English, written in plain HTML, CSS and JavaScript, with no frameworks or build step.</p>
+                <a href="https://github.com/mosadiq007/portfolio" target="_blank" rel="noopener">View the code</a>
+            </article>
         </section>
 
         <section id="about">
@@ -94,23 +136,44 @@
             <h2>Background</h2>
             <div class="section-body">
                 <h3>Skills</h3>
-                <ul class="skills">
-                    <li>Python</li>
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>Git</li>
-                    <li>Adobe Photoshop</li>
-                    <li>Microsoft Office</li>
-                </ul>
+                <dl class="facts">
+                    <div>
+                        <dt>Programming</dt>
+                        <dd>Python, JavaScript, HTML, CSS</dd>
+                    </div>
+                    <div>
+                        <dt>Used in the project</dt>
+                        <dd>scikit-learn, librosa, NumPy</dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>Git, GitHub</dd>
+                    </div>
+                    <div>
+                        <dt>Other</dt>
+                        <dd>Adobe Photoshop, Microsoft Office</dd>
+                    </div>
+                </dl>
 
                 <h3>Languages</h3>
-                <ul class="skills">
-                    <li>Persian (native)</li>
-                    <li>German (C1, telc certificate)</li>
-                    <li>English (fluent)</li>
-                    <li>Pashto (fluent)</li>
-                </ul>
+                <dl class="facts">
+                    <div>
+                        <dt>Persian</dt>
+                        <dd>native</dd>
+                    </div>
+                    <div>
+                        <dt>German</dt>
+                        <dd>C1, telc certificate</dd>
+                    </div>
+                    <div>
+                        <dt>English</dt>
+                        <dd>fluent</dd>
+                    </div>
+                    <div>
+                        <dt>Pashto</dt>
+                        <dd>fluent</dd>
+                    </div>
+                </dl>
 
                 <h3>Education</h3>
                 <!-- Copy one <li> block for each course or job. -->
@@ -165,36 +228,10 @@
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Projects</h2>
-            <!-- Copy one <article> block for each project. -->
-            <div class="section-body">
-                <article class="project">
-                    <h3>Scream detection</h3>
-                    <p>A Python program that records from the microphone and decides whether someone is screaming. It extracts audio features with librosa and classifies them with a random forest from scikit-learn. University project, 2024.</p>
-                    <a href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">View the code</a>
-                    <div class="demo" hidden data-state="idle"
-                        data-again="Record again" data-idle="Ready" data-waiting="Please allow the microphone …" data-recording="Recording …" data-thinking="Model is working …" data-scream="Scream detected" data-calm="No scream detected" data-chance="probability of a scream:" data-silent="No sound arrived. Please check your microphone." data-denied="No access to the microphone. You can allow it in your browser settings." data-failed="The demo could not be started.">
-                        <h4>Try it live</h4>
-                        <canvas aria-hidden="true"></canvas>
-                        <div class="demo-controls">
-                            <button class="button" type="button">Record 5 seconds</button>
-                            <p class="demo-status" role="status">Ready</p>
-                        </div>
-                        <p class="demo-note">This runs my trained model directly in your browser. It can make mistakes. Your recording is neither stored nor sent anywhere.</p>
-                    </div>
-                </article>
-                <article class="project">
-                    <h3>This portfolio</h3>
-                    <p>A responsive site in German and English, written in plain HTML, CSS and JavaScript, with no frameworks or build step.</p>
-                    <a href="https://github.com/mosadiq007/portfolio" target="_blank" rel="noopener">View the code</a>
-                </article>
-            </div>
-        </section>
-
         <section id="contact">
             <h2>Contact</h2>
             <div class="section-body">
+                <p class="hello">Feel free to write to me in German or English.</p>
                 <ul class="contact-links">
                     <li><span>Email</span> <a href="mailto:musadiqpazhohish@gmail.com">musadiqpazhohish@gmail.com</a></li>
                     <li><span>GitHub</span> <a href="https://github.com/mosadiq007">mosadiq007</a></li>
@@ -208,8 +245,8 @@
         <a href="#top">Back to top</a>
     </footer>
 
-    <script src="script.js?v=15"></script>
-    <script src="projects/scream-detection/web/scream-model.js?v=15"></script>
-    <script src="demo.js?v=15"></script>
+    <script src="script.js?v=18"></script>
+    <script src="projects/scream-detection/web/scream-model.js?v=18"></script>
+    <script src="demo.js?v=18"></script>
 </body>
 </html>

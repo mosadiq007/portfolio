@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musadiq Pazhohish | Portfolio</title>
-    <meta name="description" content="Portfolio von Musadiq Pazhohish: Projekte, Werdegang und Kontakt.">
+    <meta name="description" content="Informatik-Masterstudent an der TU Clausthal. Projekte mit Python und Webtechnologien, darunter eine Schreierkennung zum Ausprobieren im Browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Musadiq Pazhohish">
+    <meta property="og:description" content="Informatik-Masterstudent an der TU Clausthal. Projekte mit Python und Webtechnologien, darunter eine Schreierkennung zum Ausprobieren im Browser.">
+    <meta property="og:url" content="https://mosadiq007.github.io/portfolio/">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:image" content="https://mosadiq007.github.io/portfolio/assets/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mosadiq007.github.io/portfolio/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b50'/%3E%3Cpath d='M7 14v4M12 9v14M17 5v22M22 11v10M27 14v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="alternate" hreflang="de" href="https://mosadiq007.github.io/portfolio/">
     <link rel="alternate" hreflang="en" href="https://mosadiq007.github.io/portfolio/en.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +28,8 @@
             document.documentElement.dataset.theme = theme;
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=15">
-    <link rel="stylesheet" href="mediaqueries.css?v=15">
+    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="mediaqueries.css?v=18">
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -29,9 +38,9 @@
         <nav id="desktop-nav" aria-label="Hauptnavigation">
             <a class="logo" href="#top">Musadiq Pazhohish</a>
             <ul class="nav-links">
+                <li><a href="#projects">Projekte</a></li>
                 <li><a href="#about">Über mich</a></li>
                 <li><a href="#background">Werdegang</a></li>
-                <li><a href="#projects">Projekte</a></li>
                 <li><a href="#contact">Kontakt</a></li>
             </ul>
             <div class="language-switch" role="group" aria-label="Sprache">
@@ -61,9 +70,9 @@
                     <span></span>
                 </button>
                 <ul class="menu-links" id="menu-links">
+                    <li><a href="#projects">Projekte</a></li>
                     <li><a href="#about">Über mich</a></li>
                     <li><a href="#background">Werdegang</a></li>
-                    <li><a href="#projects">Projekte</a></li>
                     <li><a href="#contact">Kontakt</a></li>
                 </ul>
             </div>
@@ -75,12 +84,45 @@
             <div class="profile-text">
             <h1>Musadiq Pazhohish</h1>
             <p class="intro">Masterstudent der Informatik an der TU Clausthal mit Schwerpunkt auf Python und Webtechnologien.</p>
+            <p class="place">Clausthal-Zellerfeld. Ich spreche Deutsch, Englisch, Persisch und Paschtu.</p>
             <div class="buttons">
                 <a class="button button-solid" href="#projects">Projekte ansehen</a>
                 <a class="button" href="#contact">Kontakt aufnehmen</a>
             </div>
             </div>
             <img class="portrait" src="assets/portrait.webp" width="709" height="886" alt="Porträt von Musadiq Pazhohish">
+        </section>
+
+        <section id="projects">
+            <h2>Projekte</h2>
+            <article class="feature">
+                <div class="feature-text">
+                    <h3>Schreierkennung</h3>
+                    <p>Ein Python-Programm, das fünf Sekunden Ton aufnimmt und erkennt, ob jemand schreit. Es berechnet 38 Audiomerkmale mit librosa und klassifiziert sie mit einem Random Forest aus scikit-learn.</p>
+                    <p class="result">In einem Test mit Aufnahmen, die das Modell nicht kannte, hat es 64 % der Schreie gefunden und bei 12 % der anderen Geräusche falschen Alarm gegeben.</p>
+                    <p class="meta">Universitätsprojekt, 2024</p>
+                    <p class="links">
+                        <a href="schreierkennung.html">Fallstudie lesen</a>
+                        <a href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">Code ansehen</a>
+                    </p>
+                </div>
+                <div class="demo" id="demo" hidden data-state="idle"
+                    data-again="Noch einmal aufnehmen" data-idle="Bereit" data-waiting="Bitte Mikrofon erlauben …" data-recording="Aufnahme läuft …" data-thinking="Modell rechnet …" data-scream="Schrei erkannt" data-calm="Kein Schrei erkannt" data-chance="Modellwert" data-limit="Grenze" data-silent="Kein Ton angekommen. Bitte prüfe dein Mikrofon." data-denied="Kein Zugriff auf das Mikrofon. Du kannst ihn in den Browser-Einstellungen erlauben." data-failed="Die Demo konnte nicht gestartet werden.">
+                    <h4>Live ausprobieren</h4>
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="demo-controls">
+                        <button class="button" type="button">5 Sekunden aufnehmen</button>
+                        <p class="demo-status" role="status">Bereit</p>
+                    </div>
+                    <p class="demo-note">Hier läuft mein trainiertes Modell direkt in deinem Browser. Es kann sich irren. Deine Aufnahme wird weder gespeichert noch gesendet.</p>
+                </div>
+            </article>
+            <!-- Copy one <article> block for each further project. -->
+            <article class="project">
+                <h3>Dieses Portfolio</h3>
+                <p>Eine responsive Website auf Deutsch und Englisch, geschrieben in reinem HTML, CSS und JavaScript, ohne Frameworks oder Build-Schritt.</p>
+                <a href="https://github.com/mosadiq007/portfolio" target="_blank" rel="noopener">Code ansehen</a>
+            </article>
         </section>
 
         <section id="about">
@@ -94,23 +136,44 @@
             <h2>Werdegang</h2>
             <div class="section-body">
                 <h3>Kenntnisse</h3>
-                <ul class="skills">
-                    <li>Python</li>
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>Git</li>
-                    <li>Adobe Photoshop</li>
-                    <li>Microsoft Office</li>
-                </ul>
+                <dl class="facts">
+                    <div>
+                        <dt>Programmieren</dt>
+                        <dd>Python, JavaScript, HTML, CSS</dd>
+                    </div>
+                    <div>
+                        <dt>Im Projekt genutzt</dt>
+                        <dd>scikit-learn, librosa, NumPy</dd>
+                    </div>
+                    <div>
+                        <dt>Werkzeuge</dt>
+                        <dd>Git, GitHub</dd>
+                    </div>
+                    <div>
+                        <dt>Weitere</dt>
+                        <dd>Adobe Photoshop, Microsoft Office</dd>
+                    </div>
+                </dl>
 
                 <h3>Sprachen</h3>
-                <ul class="skills">
-                    <li>Persisch (Muttersprache)</li>
-                    <li>Deutsch (C1, telc-Zertifikat)</li>
-                    <li>Englisch (fließend)</li>
-                    <li>Paschtu (fließend)</li>
-                </ul>
+                <dl class="facts">
+                    <div>
+                        <dt>Persisch</dt>
+                        <dd>Muttersprache</dd>
+                    </div>
+                    <div>
+                        <dt>Deutsch</dt>
+                        <dd>C1, telc-Zertifikat</dd>
+                    </div>
+                    <div>
+                        <dt>Englisch</dt>
+                        <dd>fließend</dd>
+                    </div>
+                    <div>
+                        <dt>Paschtu</dt>
+                        <dd>fließend</dd>
+                    </div>
+                </dl>
 
                 <h3>Bildung</h3>
                 <!-- Copy one <li> block for each course or job. -->
@@ -165,36 +228,10 @@
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Projekte</h2>
-            <!-- Copy one <article> block for each project. -->
-            <div class="section-body">
-                <article class="project">
-                    <h3>Schreierkennung</h3>
-                    <p>Ein Python-Programm, das über das Mikrofon aufnimmt und erkennt, ob jemand schreit. Es berechnet Audiomerkmale mit librosa und klassifiziert sie mit einem Random Forest aus scikit-learn. Universitätsprojekt, 2024.</p>
-                    <a href="https://github.com/mosadiq007/portfolio/tree/main/projects/scream-detection" target="_blank" rel="noopener">Code ansehen</a>
-                    <div class="demo" hidden data-state="idle"
-                        data-again="Noch einmal aufnehmen" data-idle="Bereit" data-waiting="Bitte Mikrofon erlauben …" data-recording="Aufnahme läuft …" data-thinking="Modell rechnet …" data-scream="Schrei erkannt" data-calm="Kein Schrei erkannt" data-chance="Wahrscheinlichkeit für Schrei:" data-silent="Kein Ton angekommen. Bitte prüfe dein Mikrofon." data-denied="Kein Zugriff auf das Mikrofon. Du kannst ihn in den Browser-Einstellungen erlauben." data-failed="Die Demo konnte nicht gestartet werden.">
-                        <h4>Live ausprobieren</h4>
-                        <canvas aria-hidden="true"></canvas>
-                        <div class="demo-controls">
-                            <button class="button" type="button">5 Sekunden aufnehmen</button>
-                            <p class="demo-status" role="status">Bereit</p>
-                        </div>
-                        <p class="demo-note">Hier läuft mein trainiertes Modell direkt in deinem Browser. Es kann sich irren. Deine Aufnahme wird weder gespeichert noch gesendet.</p>
-                    </div>
-                </article>
-                <article class="project">
-                    <h3>Dieses Portfolio</h3>
-                    <p>Eine responsive Website auf Deutsch und Englisch, geschrieben in reinem HTML, CSS und JavaScript, ohne Frameworks oder Build-Schritt.</p>
-                    <a href="https://github.com/mosadiq007/portfolio" target="_blank" rel="noopener">Code ansehen</a>
-                </article>
-            </div>
-        </section>
-
         <section id="contact">
             <h2>Kontakt</h2>
             <div class="section-body">
+                <p class="hello">Schreib mir gern, auf Deutsch oder Englisch.</p>
                 <ul class="contact-links">
                     <li><span>E-Mail</span> <a href="mailto:musadiqpazhohish@gmail.com">musadiqpazhohish@gmail.com</a></li>
                     <li><span>GitHub</span> <a href="https://github.com/mosadiq007">mosadiq007</a></li>
@@ -208,8 +245,8 @@
         <a href="#top">Nach oben</a>
     </footer>
 
-    <script src="script.js?v=15"></script>
-    <script src="projects/scream-detection/web/scream-model.js?v=15"></script>
-    <script src="demo.js?v=15"></script>
+    <script src="script.js?v=18"></script>
+    <script src="projects/scream-detection/web/scream-model.js?v=18"></script>
+    <script src="demo.js?v=18"></script>
 </body>
 </html>
