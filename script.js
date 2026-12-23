@@ -16,6 +16,11 @@ menuLinks.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
 });
 
+// Close the menu when tapping anywhere else
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".hamburger-menu")) setMenu(false);
+});
+
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menuLinks.classList.contains("open")) {
         setMenu(false);
@@ -83,7 +88,7 @@ if (portrait && !reduceMotion && window.matchMedia("(hover: hover) and (pointer:
 if (!reduceMotion && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
-            entry.target.style.transitionDelay = `${Math.min(index * 110, 550)}ms`;
+            entry.target.style.transitionDelay = `${Math.min(index * 80, 400)}ms`;
             entry.target.classList.add("visible");
             revealObserver.unobserve(entry.target);
         });

@@ -11,6 +11,12 @@
         margin-left: auto;
     }
 
+    /* Taller, so it is easy to hit with a finger */
+    .language-switch a {
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+    }
+
     .logo {
         font-size: 1rem;
     }
@@ -30,6 +36,21 @@
     #profile {
         grid-template-columns: 1fr;
         gap: 2.5rem;
+        padding-top: 2.5rem;
+    }
+
+    /* Keeps both buttons on the first screen of a phone */
+    .profile-text {
+        gap: 1.5rem;
+    }
+
+    .seeking,
+    .place {
+        margin-top: -0.75rem;
+    }
+
+    .buttons {
+        gap: 0.75rem;
     }
 
     .portrait {
@@ -54,6 +75,12 @@
     }
 }
 
+@media screen and (max-width: 600px) {
+    .facts div {
+        grid-template-columns: 9rem 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -64,7 +91,7 @@
         transition: none !important;
     }
 
-    .button:active, .portrait, .links a::after, .project a::after, .theme-toggle svg {
+    .button:active, .portrait, .links a::after, .project a::after, .theme-toggle svg, .timeline h4 {
         transform: none !important;
     }
 }

@@ -32,7 +32,9 @@
     --on-accent: #ffffff;
     --alert: #b3261e;
     --surface: #eef4f1;
-    --gutter: clamp(1.25rem, 6vw, 6rem);
+    --photo: #dcebe4;
+    /* On very wide screens the side space grows, so the content stays 80rem wide */
+    --gutter: max(clamp(1.25rem, 6vw, 6rem), calc(50% - 40rem));
     --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
 }
@@ -46,6 +48,7 @@
     --on-accent: #000000;
     --alert: #ff8a7a;
     --surface: #0e1613;
+    --photo: #24604b;
     color-scheme: dark;
 }
 
@@ -70,6 +73,11 @@ body {
 p {
     color: var(--muted);
     max-width: 60ch;
+    text-wrap: pretty;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
 }
 
 ul {
@@ -78,8 +86,8 @@ ul {
 
 /* TRANSITION */
 
-a, button, .hamburger-icon span {
-    transition: all 200ms ease;
+a, button {
+    transition: color 200ms ease;
 }
 
 /* LINKS */
@@ -89,8 +97,11 @@ a {
     text-underline-offset: 0.25em;
 }
 
-a:hover {
-    color: var(--ink);
+/* Hover styles only for a real pointer: on a phone they would stay on after a tap */
+@media (hover: hover) {
+    a:hover {
+        color: var(--ink);
+    }
 }
 
 :focus-visible {
@@ -140,9 +151,14 @@ nav a {
     text-decoration: none;
 }
 
-nav li a:hover,
 nav li a.active {
     color: var(--accent);
+}
+
+@media (hover: hover) {
+    nav li a:hover {
+        color: var(--accent);
+    }
 }
 
 /* Underline grows in from both sides and meets in the middle */
@@ -164,10 +180,15 @@ nav li a.active {
     transition: background-size 800ms var(--smooth);
 }
 
-.nav-links a:hover::after,
 .nav-links a:focus-visible::after,
 .nav-links a.active::after {
     background-size: 51% 100%;
+}
+
+@media (hover: hover) {
+    .nav-links a:hover::after {
+        background-size: 51% 100%;
+    }
 }
 
 .logo {
@@ -194,11 +215,14 @@ nav li a.active {
     color: var(--accent);
 }
 
-.language-switch a:hover {
-    text-decoration: underline;
+@media (hover: hover) {
+    .language-switch a:hover {
+        text-decoration: underline;
+    }
 }
 
-.language-switch a[aria-current] {
+.language-switch a[aria-current],
+.language-switch a[aria-current]:hover {
     background: var(--accent);
     color: var(--on-accent);
 }
@@ -224,10 +248,6 @@ nav li a.active {
     cursor: pointer;
 }
 
-.theme-toggle:hover {
-    color: var(--accent);
-}
-
 .theme-toggle svg {
     width: 20px;
     height: 20px;
@@ -242,12 +262,19 @@ nav li a.active {
     transition: transform 900ms var(--smooth);
 }
 
-.theme-toggle:hover svg {
-    transform: rotate(90deg);
+@media (hover: hover) {
+    .theme-toggle:hover {
+        color: var(--accent);
+    }
+
+    .theme-toggle:hover svg {
+        transform: rotate(90deg);
+    }
 }
 
 .theme-toggle:active svg {
     transform: rotate(90deg) scale(0.8);
+    transition-duration: 140ms;
 }
 
 .theme-toggle .sun,
@@ -282,6 +309,7 @@ nav li a.active {
     width: 100%;
     height: 2px;
     background: var(--ink);
+    transition: transform 250ms var(--smooth), opacity 150ms ease;
 }
 
 .hamburger-icon.open span:first-child {
@@ -296,8 +324,12 @@ nav li a.active {
     transform: translateY(-9px) rotate(-45deg);
 }
 
+/* The menu unrolls from the bar. Hidden, it cannot be reached with the keyboard */
 .menu-links {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 180ms ease-out, opacity 180ms ease-out, visibility 0s 180ms;
     position: absolute;
     top: 100%;
     left: 0;
@@ -308,7 +340,10 @@ nav li a.active {
 }
 
 .menu-links.open {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0);
+    transition: clip-path 280ms var(--smooth), opacity 150ms ease-out, visibility 0s;
 }
 
 .menu-links a {
@@ -376,12 +411,12 @@ h4 {
     width: 100%;
     height: auto;
     border-radius: 4px;
-    background: #dcebe4;
+    background: var(--photo);
 }
 
 /* In dark mode the photo fades into the black page, with a soft glow behind it */
 [data-theme="dark"] .portrait {
-    background: radial-gradient(50% 42% at 50% 42%, #24604b, #000000);
+    background: radial-gradient(50% 42% at 50% 42%, var(--photo), var(--page));
     -webkit-mask-image: linear-gradient(#000 80%, transparent);
     mask-image: linear-gradient(#000 80%, transparent);
 }
@@ -426,7 +461,7 @@ h1 {
     border-radius: 4px;
     font-weight: 500;
     text-decoration: none;
-    transition: color 500ms var(--smooth), border-color 700ms var(--smooth), transform 700ms var(--smooth);
+    transition: color 500ms var(--smooth), border-color 700ms var(--smooth), transform 250ms var(--smooth);
 }
 
 .button::before {
@@ -449,24 +484,38 @@ h1 {
     color: var(--on-accent);
 }
 
-.button:hover,
 .button:focus-visible {
     border-color: var(--fill);
     color: var(--on-accent);
 }
 
-.button:hover::before,
 .button:focus-visible::before {
     transform: translate(-50%, -50%) scale(1);
 }
 
-.button-solid:hover,
 .button-solid:focus-visible {
     color: var(--page);
 }
 
+@media (hover: hover) {
+    .button:hover {
+        border-color: var(--fill);
+        color: var(--on-accent);
+    }
+
+    .button:hover::before {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .button-solid:hover {
+        color: var(--page);
+    }
+}
+
+/* Pressing answers at once, the release is softer */
 .button:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
+    transition-duration: 500ms, 700ms, 120ms;
 }
 
 /* ABOUT */
@@ -483,7 +532,7 @@ h1 {
 
 .facts div {
     display: grid;
-    grid-template-columns: 10rem 1fr;
+    grid-template-columns: 11rem 1fr;
     gap: 1rem;
     padding: 0.375rem 0;
 }
@@ -494,7 +543,7 @@ h1 {
 
 .timeline li {
     display: grid;
-    grid-template-columns: 10rem 1fr;
+    grid-template-columns: 11rem 1fr;
     gap: 1rem;
     position: relative;
     padding: 1.25rem 0;
@@ -504,9 +553,11 @@ h1 {
     transition: color 500ms var(--smooth), transform 700ms var(--smooth);
 }
 
-.timeline li:hover h4 {
-    color: var(--accent);
-    transform: translateX(8px);
+@media (hover: hover) {
+    .timeline li:hover h4 {
+        color: var(--accent);
+        transform: translateX(8px);
+    }
 }
 
 /* Divider lines draw themselves from the left when their row appears */
@@ -537,6 +588,7 @@ h1 {
 
 .dates {
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .subheading {
@@ -596,11 +648,16 @@ h1 {
     transition: transform 700ms var(--smooth);
 }
 
-.links a:hover::after,
 .links a:focus-visible::after,
-.project a:hover::after,
 .project a:focus-visible::after {
     transform: translateX(6px);
+}
+
+@media (hover: hover) {
+    .links a:hover::after,
+    .project a:hover::after {
+        transform: translateX(6px);
+    }
 }
 
 /* MICROPHONE DEMO (see demo.js) */
@@ -631,16 +688,9 @@ h1 {
 }
 
 .demo .button {
-    background: none;
-    color: var(--accent);
     font: inherit;
     font-weight: 500;
     cursor: pointer;
-}
-
-.demo .button:hover,
-.demo .button:focus-visible {
-    color: var(--on-accent);
 }
 
 .demo .button:disabled {
@@ -773,9 +823,14 @@ h1 {
     background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
 }
 
-.contact-links a:hover,
 .contact-links a:focus-visible {
     animation: redraw 900ms var(--smooth);
+}
+
+@media (hover: hover) {
+    .contact-links a:hover {
+        animation: redraw 900ms var(--smooth);
+    }
 }
 
 @keyframes redraw {
