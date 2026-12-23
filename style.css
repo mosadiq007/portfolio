@@ -398,8 +398,15 @@ h1 {
     font-size: 1.25rem;
 }
 
+.seeking,
 .place {
     margin-top: -1.25rem;
+}
+
+.seeking {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--accent);
 }
 
 .buttons {
@@ -837,6 +844,7 @@ h1 .letter {
 }
 
 .profile-text > .intro,
+.profile-text > .seeking,
 .profile-text > .place {
     animation: rise 1200ms var(--smooth) 500ms backwards;
 }
