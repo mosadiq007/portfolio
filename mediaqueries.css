@@ -91,7 +91,7 @@
         transition: none !important;
     }
 
-    .button:active, .portrait, .links a::after, .project a::after, .theme-toggle svg, .timeline h4 {
+    .button:active, .portrait, .links a::after, .project a::after, .theme-toggle svg {
         transform: none !important;
     }
 }

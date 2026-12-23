@@ -549,17 +549,6 @@ h1 {
     padding: 1.25rem 0;
 }
 
-.timeline h4 {
-    transition: color 500ms var(--smooth), transform 700ms var(--smooth);
-}
-
-@media (hover: hover) {
-    .timeline li:hover h4 {
-        color: var(--accent);
-        transform: translateX(8px);
-    }
-}
-
 /* Divider lines draw themselves from the left when their row appears */
 .timeline li:not(:last-child)::after,
 .project::before {
