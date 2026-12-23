@@ -44,6 +44,10 @@
         grid-template-columns: 1fr;
     }
 
+    .contact-links li {
+        grid-template-columns: 1fr;
+    }
+
     .timeline li {
         grid-template-columns: 1fr;
         gap: 0.25rem;
