@@ -48,7 +48,7 @@
     --on-accent: #000000;
     --alert: #ff8a7a;
     --surface: #0e1613;
-    --photo: #303332;
+    --photo: #000000;
     color-scheme: dark;
 }
 
@@ -412,6 +412,12 @@ h4 {
     height: auto;
     border-radius: 4px;
     background: var(--photo);
+}
+
+/* In dark mode the photo stands on black and fades into the page at the bottom */
+[data-theme="dark"] .portrait {
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
 }
 
 h1 {
